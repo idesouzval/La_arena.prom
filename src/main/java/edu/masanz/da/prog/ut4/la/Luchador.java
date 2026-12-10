@@ -11,7 +11,7 @@ package edu.masanz.da.prog.ut4.la;
 public class Luchador implements Imprimible
 {
     /** Contador de luchadores creados (miembro de clase). */
-    private static int totalLuchadores = 0;
+    private static int totalLuchadores = 2;
 
     private String nombre;
     private int puntosVida;
@@ -72,7 +72,9 @@ public class Luchador implements Imprimible
     {
         // TODO Ejercicio 3.2
         setPuntosVida(puntosVida - cantidad);
-        System.out.println(nombre + "recibe" + cantidad + " de daño. Vida restante:" + getPuntosVida() );
+//        System.out.println(nombre + "recibe" + cantidad + " de daño. Vida restante:" + getPuntosVida() );
+        System.out.printf("%s recibe %d de daño. Vida restante: %d.\n",
+                nombre, cantidad, puntosVida);
     }
 
     /**
@@ -81,11 +83,7 @@ public class Luchador implements Imprimible
     public boolean estaVivo()
     {
         // TODO Ejercicio 3.2 (sustituye el return false)
-        if (puntosVida > 0)  {
-            return true;
-        } else {
-            return false;
-        }
+        return puntosVida > 0;
     }
 
     /**
@@ -96,9 +94,16 @@ public class Luchador implements Imprimible
     public void atacar(Luchador enemigo)
     {
         // TODO Ejercicio 3.3
-        System.out.println(nombre + " ataca a " + enemigo + " con " +
-                enemigo.getInventario().getArmaEnUso().getNombre() + "( "
-                + inventario.getArmaEnUso().getDanoBase() + " de daño).");
+//        System.out.println(nombre + " ataca a " + enemigo + " con " +
+//                enemigo.getInventario().getArmaEnUso().getNombre() + "( "
+//                + inventario.getArmaEnUso().getDanoBase() + " de daño).");
+        int dano = inventario.getArmaEnUso().calcularDano();
+
+        System.out.printf("%s ataca a %s con %s (%d de daño).\n",
+                nombre, enemigo.nombre, inventario.getArmaEnUso().getNombre(),
+                dano);
+
+        enemigo.recibirDano(dano);
     }
 
     /**
@@ -111,6 +116,17 @@ public class Luchador implements Imprimible
     public void atacar(Luchador enemigo, int danoExtra)
     {
         // TODO Ejercicio 3.3
+//        System.out.println(nombre + " ataca a " + enemigo + " con " +
+//                enemigo.getInventario().getArmaEnUso().getNombre() + " (" +
+//                inventario.getArmaEnUso().getDanoBase() + " + " + danoExtra);
+
+
+        int dano = inventario.getArmaEnUso().calcularDano();
+        int danoTotal = dano + danoExtra;
+
+        System.out.printf("%s ataca a %s con %s (d% + %d = %d de daño).\n",
+        nombre, enemigo.nombre, inventario.getArmaEnUso().getNombre(),
+                dano, danoExtra, danoTotal);
 
     }
 
@@ -120,6 +136,12 @@ public class Luchador implements Imprimible
     public void cambiarArma()
     {
         // TODO Ejercicio 3.4
+        inventario.cambiarArma();
+
+        int dano = inventario.getArmaEnUso().getDanoBase();
+
+        System.out.printf("%s cambia de arma y empuña %s (daño %d).\n",
+                nombre, inventario.getArmaEnUso().getNombre(), dano);
     }
 
     /**
@@ -129,6 +151,16 @@ public class Luchador implements Imprimible
     public void tomarPocion()
     {
         // TODO Ejercicio 3.4
+        if (inventario.tienePocionVida()) {
+            int vida = inventario.usarPocion();
+            setPuntosVida(puntosVida + vida);
+        System.out.printf("%s bebe la poción de vida y recupera %d puntos de vida (vida: %d).\n",
+                nombre, vida, puntosVida);
+        } else {
+            System.out.printf("%s busca en su inventario, pero ya no le queda poción de vida.\n",
+                    nombre);
+        }
+
     }
 
     /**
@@ -139,6 +171,13 @@ public class Luchador implements Imprimible
     public void mostrarEstado()
     {
         // TODO Ejercicio 3.5
+        int dano = inventario.getArmaEnUso().getDanoBase();
+
+        System.out.printf("%s | Vida: %d | Arma: %s (daño %d)\n",
+                nombre, getPuntosVida(), inventario.getArmaEnUso().getNombre(), dano );
+
+        inventario.mostrarEstado();
+
     }
 
     /**
